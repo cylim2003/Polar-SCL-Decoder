@@ -198,35 +198,6 @@ always@(posedge sysclk or negedge sysres)begin
                 count <= count + 1'b1;
                 BS_Updating <= 1'b0;
             end
-            // 6: begin
-            //     for(i=0;i<4;i=i+1) begin
-            //         if(PMindex[i][3:0]>PMindex[i+4][3:0]) begin
-            //             PMindex[i] <= PMindex[i+4];
-            //             PMindex[i+4] <= PMindex[i];
-            //         end
-            //     end
-            //     count <= count + 1'b1;
-            // end
-            // 7: begin
-            //     for(i=0;i<8;i=i+4) begin
-            //         for(j=0;j<2;j=j+1)begin
-            //             if(PMindex[i+j][3:0]>PMindex[i+j+2][3:0]) begin
-            //                 PMindex[i+j] <= PMindex[i+j+2];
-            //                 PMindex[i+j+2] <= PMindex[i+j];
-            //             end
-            //         end
-            //     end
-            //     count<= count +1'b1;
-            // end
-            // 8: begin
-            //     for(i=0;i<8;i=i+2)begin
-            //         if(PMindex[i][3:0]>PMindex[i+1][3:0]) begin
-            //             PMindex[i] <= PMindex[i+1];
-            //             PMindex[i+1] <= PMindex[i];
-            //         end
-            //     end
-            //     BS_Updating <= 1'b0;
-            // end
             default: begin
                 count <= count;
             end 
