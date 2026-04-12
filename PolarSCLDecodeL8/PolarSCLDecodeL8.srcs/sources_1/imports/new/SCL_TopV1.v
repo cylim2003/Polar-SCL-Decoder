@@ -469,7 +469,7 @@ blk_mem_gen_1 Q_sequence (
   .douta(Qcheck)  // output wire [0 : 0] douta
 );
 
-BitonicSort BitonicSort_inst(
+BitonicSortV2 BitonicSortV2_inst(
     .sysclk(sysclk),
     .sysres(sysres),
     .BS_en(BS_en),
