@@ -2,7 +2,9 @@
 
 module Partial_SumV3#(
     parameter N = 1024,
-    parameter STAGES = 10
+    parameter STAGES = 10,
+    parameter PATH = 1
+
 )
 (
     input wire sysclk,
@@ -13,7 +15,7 @@ module Partial_SumV3#(
     input wire readEn,
     input wire writeEn,
     input wire COMPLETED,
-    input wire [10:0] ipath,
+    // input wire [2:0] HistoryPath,
     input wire [31:0] crossTempU,
     input wire [31:0] pathInputdouta,
     input wire [31:0] pathInputdoutb,
@@ -22,7 +24,8 @@ module Partial_SumV3#(
     output reg [31:0] tempU,
     output reg isUpdating,
     output reg readComplete,
-    output reg U_feedback
+    output reg U_feedback,
+    output reg [31:0] current_RamPage
     );
 
 genvar z;
@@ -62,7 +65,8 @@ reg [4:0] current_s;
 reg [10:0] i_count;
 reg [31:0] temp_douta; 
 reg [31:0] temp_doutb;
-reg [31:0] ramPageCount;
+reg [5:0] ramPageCount;
+reg [5:0] tempramPageCount;
 reg [31:0] ramPageCountLow;
 reg [31:0] ramPageCountHigh;
 reg updateDelay;
@@ -81,7 +85,10 @@ wire [STAGES:0] updateBase;
 wire[5:0] updateRamPage;
 wire [4:0] updateOffset; //0-31 
 wire [5:0] updateRamPageOffset; //1-16 rampage total
-wire [5:0] stride;
+wire [4:0] stride;
+
+wire [31:0] current_RamPage;
+assign current_RamPage = (COMPLETED)? (tempramPageCount) :(updateRamPage +ramPageCountLow);
 
 wire [31:0] douta [STAGES-1:0];
 wire [31:0] doutb [STAGES-1:0];
@@ -97,7 +104,6 @@ assign readramPage = readBASE[STAGES:5];
 assign offset = BASE[4:0]; // 0-16
 assign stride = 5'b1 << current_s;
 
-assign NonValidramPage = ipath[STAGES:5];
 
 
 assign updateBase = (i>>(current_s+1)<<(current_s+1));
@@ -134,6 +140,7 @@ always@(posedge sysclk or negedge sysres) begin
         tempU <= 1'b0;
         readComplete <= 1'b0;
         current_s <= 1'b0;
+        tempramPageCount<= 1'b0;
     end
 
     
@@ -145,12 +152,7 @@ always@(posedge sysclk or negedge sysres) begin
         DELAY1 <= 1'b1;
         if (count < ((1<<s))) begin
             stageAddrA[s] <= ramPage+ramPageCount;
-            if(i < ipath) begin
-                temp_douta <= pathInputdouta;
-            end
-            else begin
-                temp_douta <= douta[s];
-            end
+            temp_douta <= douta[s];
             if (count[4:0] == 5'd28) begin
                 ramPageCount <= ramPageCount + 1'b1;
             end
@@ -171,9 +173,7 @@ always@(posedge sysclk or negedge sysres) begin
 
 
     else if (writeEn == 1'b1) begin
-        if(i <= ipath) begin
-            tempU <= crossTempU;
-        end 
+        tempU <= crossTempU;
         count <= 1'b0;
         stageAddrA[0] <= ramPage;
         // tempU[i[4:0]] <= U_input;
@@ -218,12 +218,13 @@ always@(posedge sysclk or negedge sysres) begin
                     // else begin
                         temp_doutb <= doutb[current_s];
                     // end
-                    if (((updateRamPage +ramPageCountLow-2) < NonValidramPage)&&current_s>4) begin
+                    // if (((updateRamPage +ramPageCountLow-2) < NonValidramPage)&&current_s>4) begin
+                    //     temp_douta<= pathInputdouta;
+                    // end
+                    // else begin
+                    //     temp_douta <= douta[current_s];
+                    // end
                         temp_douta<= pathInputdouta;
-                    end
-                    else begin
-                        temp_douta <= douta[current_s];
-                    end
                     // temp_doutb <= doutb[current_s];
                     // temp_douta <= douta[current_s];
                     if(current_s<5) begin
@@ -235,16 +236,21 @@ always@(posedge sysclk or negedge sysres) begin
                     if(current_s < 5) begin
                         wea <= (1'b1<<(current_s+1)); // check if 
                         web <= 1'b0;
-                        for (j=0; j<32; j = j+ (2*stride)) begin
-                            for(x=0; x < stride; x= x+1) begin
-                            // if (j < (1 << current_s)) begin
-                            // if (j < 16) begin
-                                // dina[current_s+1][updateOffset + j] <= temp_douta[updateOffset+j] ^ temp_douta[updateOffset + j + (1<<current_s)];
-                                // dina[current_s+1][updateOffset + j + (1<<current_s)] <= temp_douta[updateOffset + j + (1<<current_s)];
-                                    dina[current_s+1][x+j]                  <= temp_douta[x+j] ^ temp_douta[x+j+stride];
-                                    dina[current_s+1][x+j+stride] <= temp_douta[x+j+stride] ;
+                        // for (j=0; j<32; j = j+ (2*stride)) begin
+                        //     for(x=0; x < stride; x= x+1) begin
+                        //         if ((x + j + stride) < 32) begin
+                        //             dina[current_s+1][x+j]        <= temp_douta[x+j] ^ temp_douta[x+j+stride];
+                        //             dina[current_s+1][x+j+stride] <= temp_douta[x+j+stride] ;
+                        //         end 
+                        //     end
+                        // end
+                        for (x = 0; x < 32; x = x + 1) begin
+                            if ((x & stride) == 0) begin
+                                dina[current_s+1][x] <= temp_douta[x] ^ temp_douta[x + stride];
+                            end 
+                            else begin
+                                dina[current_s+1][x] <= temp_douta[x];
                             end
-                            // end
                         end
                     end
                     else begin
@@ -295,15 +301,13 @@ always@(posedge sysclk or negedge sysres) begin
             wea <= 1'b0;
             web <= 1'b0;
             stageAddrA[0] <= ramPageCount;
-            if(count < ipath) begin
-                temp_douta <= pathInputdouta;
-            end
-            else begin
-                temp_douta <= douta[0];
-            end
+            temp_douta <= pathInputdouta;
             DELAY1 <= 1'b1;
             if (count[4:0] == 5'd28) begin
                 ramPageCount <= ramPageCount + 1'b1;
+            end
+            if(count[4:0] == 5'd31) begin
+                tempramPageCount <= ramPageCount;
             end
             if(DELAY1 == 1'b1) begin
                 U_feedback <= temp_douta[count[4:0]];

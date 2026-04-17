@@ -8,8 +8,8 @@ wire [7:0] LLR;
 reg ena;
 reg [10:0] ADDR;
 wire COMPLETED;
-wire [1:0] dout;
-wire [1:0] readComplete;
+wire [7:0] dout;
+wire [7:0] readComplete;
 wire Qseq;
 
 initial begin 
