@@ -156,7 +156,7 @@ always@(posedge sysclk or negedge sysres)begin
             end
             3: begin
                 for(i=0;i<8;i= i+4) begin
-                    for(j=0;j<3;j= j+1) begin
+                    for(j=0;j<2;j= j+1) begin
                         if(PMindex[i+j][35:4]> PMindex[i+j+2][35:4]) begin
                             PMindex[i+j] <= PMindex[i+j+2];
                             PMindex[i+j+2] <= PMindex[i+j];
@@ -164,7 +164,7 @@ always@(posedge sysclk or negedge sysres)begin
                     end
                 end
                 for(i=8;i<15;i= i+4) begin
-                    for(j=0;j<3;j= j+1) begin
+                    for(j=0;j<2;j= j+1) begin
                         if(PMindex[i+j][35:4]< PMindex[i+j+2][35:4]) begin
                             PMindex[i+j] <= PMindex[i+j+2];
                             PMindex[i+j+2] <= PMindex[i+j];

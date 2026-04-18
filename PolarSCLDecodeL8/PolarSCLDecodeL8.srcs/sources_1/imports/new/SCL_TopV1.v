@@ -21,9 +21,9 @@ module SCL_TopV1#(
     input wire sysres,
     input wire [7:0] LLR,
     // output reg [N-1:0] U,
-    output reg [7:0] dout,
+    output reg [L-1:0] dout,
     output reg COMPLETED,
-    output wire [1:0] readComplete
+    output wire [L-1:0] readComplete
     );
 
 reg [7:0] din[L-1:0];
@@ -35,7 +35,7 @@ reg [10:0] i; //max 1024
 reg [4:0] s; //max 10 
 reg [7:0] L_a[L-1:0];
 reg [7:0] L_b[L-1:0];
-wire [1:0] U_feedback;
+wire [L-1:0] U_feedback;
 wire sel_g;
 wire signed [7:0] L_out[L-1:0];
 reg [1:0] CONTROL [0:STAGES];
@@ -44,12 +44,13 @@ wire [7:0] douta [0:STAGES][L-1:0];
 wire [7:0] doutb [0:STAGES][L-1:0];
 integer x;
 integer k;
+integer c;
 reg readEn;     
 reg writeEn;    
 reg doneWriting;
-wire isUpdating[1:0]; 
+wire isUpdating[L-1:0]; 
 assign sel_g = (i>>s)&1;
-reg tempU[1:0];
+reg tempU[L-1:0];
 reg DELAY;
 reg [4:0] s_next;
 wire Qcheck;
@@ -60,8 +61,6 @@ reg [2:0] splitPath;
 
 reg [31:0] path_matrix [(2*L-1):0];
 reg [3:0] PathMother[L-1:0]; //save current path's mother path 
-reg [10:0] ipath[L-1:0]; //save i when path changed 
-reg [4:0] path_max_stage[L-1:0]; // to check which LLR to use (mother or current)
 
 wire [31:0] pathInputdouta[L-1:0];
 wire [31:0] pathInputdoutb[L-1:0];
@@ -71,11 +70,12 @@ wire [31:0] crossTempUOutput[L-1:0];
 wire [31:0] crossTempUInput[L-1:0];
 
 reg [2:0] SoftCopyState;
-
+reg [3:0] displacmentcount;
+reg [3:0] displacmentcount2;
 reg [2:0] LLR_stage[L-1:0][STAGES -1:0];
 reg [2:0] PS_stage[L-1:0][31:0]; //only
 wire [5:0] ps_cur_page;
-wire [5:0] PS_current_RamPage[1:0];
+wire [5:0] PS_current_RamPage[L-1:0];
 assign ps_cur_page = i[STAGES:5];
 reg DELAY1;
 genvar v;
@@ -85,7 +85,7 @@ genvar z;
 genvar y;
 
 generate
-    for(t=0;t<2;t=t+1) begin
+    for(t=0;t<L;t=t+1) begin
         assign pathInputdouta[t] = pathOutputdouta[PS_stage[t][PS_current_RamPage[t]]];
         assign crossTempUInput[t] = crossTempUOutput[PS_stage[t][ps_cur_page]];
     end
@@ -155,7 +155,6 @@ generate
             .readEn(readEn),
             .writeEn(writeEn),
             .COMPLETED(COMPLETED),
-            .ipath(ipath[t]),
             .crossTempU(crossTempUInput[t]),
             .pathInputdouta(pathInputdouta[t]),
             .pathInputdoutb(pathInputdoutb[t]),
@@ -180,17 +179,14 @@ always @(posedge sysclk or negedge sysres) begin
             tempU[x] <= 1'b0;
             L_a[x] <= 8'b0;
             L_b[x] <= 8'b0;
-            path_max_stage[x]<= 1'b0;
             PathMother[x] <= 2'b0;
-            newPath <= 1'b0;
-            tempIndex[x] <= 2'b0+x;
+            newPath[x] <= 1'b0;
             for(k=0; k < STAGES;k = k +1)begin
                 LLR_stage[x][k] <= 2'b0 + x;
             end
         end
         for(x=0; x< 2*L; x= x+1)begin
             path_matrix[x] <= 32'b0;
-            ipath[x] <= 1'b0;
             for(k =0; k < 32; k=k+1)begin
                 PS_stage[x][k] <= 1'b0 +x;
             end
@@ -214,6 +210,8 @@ always @(posedge sysclk or negedge sysres) begin
         SoftCopyState<= 1'b0;
         DELAY1<=1'b0;
         winnerFlag<= 1'b0;
+        displacmentcount <= 1'b0;
+        displacmentcount2 <= 1'b0;
     end
     else if (COMPLETED == 1'b0) begin
         case (s)
@@ -230,9 +228,6 @@ always @(posedge sysclk or negedge sysres) begin
                     for (x = 0; x < L; x = x +1) begin
                         din[x] <= 8'd0;
                         LLR_stage[x][s]<= x;
-                        if (s > path_max_stage[x]) begin
-                            path_max_stage[x] <= s;
-                        end
                     end
                 end
                 else begin
@@ -278,10 +273,6 @@ always @(posedge sysclk or negedge sysres) begin
                             L_a[x] <= douta[s+1][LLR_stage[x][0]];
                             L_b[x] <= doutb[s+1][LLR_stage[x][0]];
                         end
-                        // for (x = 0; x <= 1; x = x + 1 )begin 
-                        //     L_a[x] <= douta[s+1][x];
-                        //     L_b[x] <= doutb[s+1][x];
-                        // end
                     end
                     JUDGE: begin
                         if (isUpdating[0] == 1'b0 && isUpdating[1] == 1'b0 && writeEn == 1'b0 && doneWriting == 1'b0) begin
@@ -332,7 +323,7 @@ always @(posedge sysclk or negedge sysres) begin
                                                         PS_stage[x][k] <= PS_stage[x-2][k];
                                                     end
                                                 end
-                                                splitPath <= splitpath +1'b1;
+                                                splitPath <= splitPath +1'b1;
                                                 STATE<= PSupdate;
                                                 writeEn <= 1'b1;
                                             end
@@ -344,13 +335,12 @@ always @(posedge sysclk or negedge sysres) begin
                                                     for(k = 0; k < STAGES; k = k +1) begin
                                                         LLR_stage[x][k] <= LLR_stage[x-4][k];
                                                     end
-                                                    for(k=0;k<32;k=k+1) begin
-                                                        PS_stage[x][k] <= PS_stage[x-4][k];
+                                                    for(c=0;c<32;c=c+1) begin
+                                                        PS_stage[x][c] <= PS_stage[x-4][c];
                                                     end
-                                                    path_matrix[x] <= path_matrix[x-4] + llr_abs[x-4];
                                                     STATE<= PSupdate;
                                                     writeEn <= 1'b1;
-                                                    splitPath <= splitpath +1'b1;
+                                                    splitPath <= splitPath +1'b1;
                                                 end
                                             end
                                             3: begin
@@ -374,57 +364,53 @@ always @(posedge sysclk or negedge sysres) begin
                             if (Qcheck == 1'b1 && splitPath == 2'd3) begin
                                 STATE <= SoftCopy;   
                                 SoftCopyState <= 1'b0;
+                                winnerFlag <= 1'b0;
+                                displacmentcount<= 1'b0;
+                                displacmentcount2<= 1'b0;
+                                for (x =0; x < L; x=x+1) begin
+                                    newPath[x] <= 1'b0;
+                                end
                             end
                             else begin
                                 writeEn <= 1'b1;
                                 STATE<= PSupdate;
-                                winnerFlag <= 1'b0;
                             end
                         end
                     end
                     SoftCopy: begin // need to change
                     case (SoftCopyState)
                         0: begin
-                            for(i=0; i<L; i=i+1)begin
+                            for(k=0; k<L; k=k+1)begin
                                 for(x=0; x<L; x=x+1)begin
-                                    if(index[x] == i) begin
-                                        winnerFlag[i] <= 1'b1;
-                                    end 
+                                    if(index[x] == k) begin
+                                        winnerFlag[k] <= 1'b1;
+                                    end
+                                end
+                                if(index[k]>7)begin
+                                    newPath[displacmentcount] <= (index[k]);
+                                    displacmentcount = displacmentcount + 1'b1;
                                 end
                             end
                             SoftCopyState <= 1'b1;
                         end
                         1: begin
-                            for(i=0;i <L; i=i+1)begin
-                                for(x=0; x<L; x=x+1)begin   
-                                    if(winnerFlag[i] == 1'b0)begin
-                                        
+                            for(x=0;x <L; x=x+1)begin 
+                                if(winnerFlag[x] == 1'b0)begin
+                                    for(k = 0; k < STAGES; k = k +1) begin
+                                        LLR_stage[x][k] <= LLR_stage[newPath[displacmentcount2]-8][k];
                                     end
+                                    for(c=0;c<32;c=c+1) begin
+                                        PS_stage[x][c] <= PS_stage[newPath[displacmentcount2]-8][c];
+                                    end
+                                    path_matrix[x] <= path_matrix[newPath[displacmentcount2]];
+                                    tempU[x] <= ~tempU[newPath[displacmentcount2]-8];
+                                    displacmentcount2 = displacmentcount2+1'b1;
                                 end
                             end 
-                        end
-                        0: begin
-
+                            writeEn <= 1'b1;
+                            STATE <= PSupdate;
                         end
                     endcase
-    
-
-                        if(index0 != 1'b0) begin
-                            ipath[0] <= i;
-                            path_matrix[0] <= path_matrix[index0];
-                            tempU[0] <= ~tempU[0]; 
-                            PathMother[0]<= 1'b0;
-                            path_max_stage[0] <= s;
-                        end
-                        if(index1!= 1'b1) begin
-                            ipath[1] <= i;
-                            path_matrix[1] <= path_matrix[index1];
-                            tempU[1] <= ~tempU[1];
-                            PathMother[1]<= (index1-2);
-                            path_max_stage[1] <= s;
-                        end
-                        writeEn <= 1'b1;
-                        STATE <= PSupdate;
                     end
                     PSupdate: begin
                         if (writeEn == 1'b1) begin
