@@ -59,7 +59,7 @@ reg en_Q;
 
 reg [2:0] splitPath;
 
-reg [31:0] path_matrix [(2*L-1):0];
+reg [31:0] path_metric [(2*L-1):0];
 
 wire [31:0] pathInputdouta[L-1:0];
 wire [31:0] pathInputdoutb[L-1:0];
@@ -100,10 +100,10 @@ endgenerate
 reg BS_en;
 wire [3:0] index[L-1:0];
 
-// wire [31:0] minimum_path_matrix;
+// wire [31:0] minimum_path_metric;
 // generate
 //     for (a = 0; a < L; a = a + 1) begin : assign_llr
-//         assign minimum_path_matrix = (L_out[a][7]) ? -{L_out[a][7], L_out[a]} : {1'b0, L_out[a]}; 
+//         assign minimum_path_metric = (L_out[a][7]) ? -{L_out[a][7], L_out[a]} : {1'b0, L_out[a]}; 
 //     end
 // endgenerate
 
@@ -121,7 +121,7 @@ generate
 endgenerate
 generate
     for (a = 0; a < L; a = a + 1) begin 
-        // assign penalty[a] = (llr_abs[a] >4)? 8'd4: llr_abs[a];    
+        // assign penalty[a] = (llr_abs[a] >15)? 8'd15: llr_abs[a];    
         assign penalty[a] = llr_abs[a];
     end
 endgenerate
@@ -217,7 +217,7 @@ always @(posedge sysclk or negedge sysres) begin
             end
         end
         for(x=0; x< 2*L; x= x+1)begin
-            path_matrix[x] <= 32'b0;
+            path_metric[x] <= 32'b0;
             for(k =0; k < 32; k=k+1)begin
                 PS_stage[x][k] <= 1'b0 +x;
                 tempPS_stage[x][k] <= 1'b0 +x;
@@ -314,8 +314,8 @@ always @(posedge sysclk or negedge sysres) begin
                                     for (x = 0; x < L; x = x +1) begin
                                         tempU[x] <= 1'b0;
                                         if(L_out[x] <0) begin 
-                                            path_matrix[x] <= path_matrix[x] + penalty[x];
-                                            path_matrix[x+8] <= path_matrix[x] + penalty[x];
+                                            path_metric[x] <= path_metric[x] + penalty[x];
+                                            path_metric[x+8] <= path_metric[x] + penalty[x];
                                         end
                                     end
                                     STATE <= PSupdate;
@@ -327,13 +327,36 @@ always @(posedge sysclk or negedge sysres) begin
                                         for (x = 0; x < L; x = x +1) begin
                                             tempU[x] <= (L_out[x] < 0)?1'b1:1'b0;
                                         end
+                                        case(splitPath)
+                                            0: begin
+                                                path_metric[1] <= path_metric[0] + penalty[0];
+                                                path_metric[9] <= path_metric[0] + penalty[0];
+                                            end
+                                            1: begin
+                                                for(x=2;x<4;x=x+1) begin
+                                                    path_metric[x] <= path_metric[x-2] + penalty[x-2];
+                                                    path_metric[x+8] <= path_metric[x-2] + penalty[x-2];
+                                                end
+                                            end
+                                            2: begin
+                                                for(x=4;x<8;x=x+1) begin
+                                                    path_metric[x] <= path_metric[x-4] + penalty[x-4];
+                                                    path_metric[x+8] <= path_metric[x-4] + penalty[x-4];
+                                                end
+                                            end
+                                            3: begin
+                                                for (x = 0; x < L; x = x +1) begin
+                                                    path_metric[x+8]<= path_metric[x] + penalty[x];
+                                                end
+                                            end
+                                        endcase
                                     end
                                     else begin
                                         case(splitPath) 
                                             0: begin
                                                 tempU[1] <= ~tempU[0];
-                                                path_matrix[1] <= path_matrix[0] + penalty[0];
-                                                path_matrix[9] <= path_matrix[0] + penalty[0];
+                                                // path_metric[1] <= path_metric[0] + penalty[0];
+                                                // path_metric[9] <= path_metric[0] + penalty[0];
                                                 for(k = 0; k < STAGES; k = k +1) begin
                                                     LLR_stage[1][k] <= LLR_stage[0][k];
                                                 end
@@ -349,8 +372,8 @@ always @(posedge sysclk or negedge sysres) begin
                                             1: begin
                                                 for(x=2;x<4;x=x+1) begin
                                                     tempU[x] <= ~tempU[x-2];
-                                                    path_matrix[x] <= path_matrix[x-2] + penalty[x-2];
-                                                    path_matrix[x+8] <= path_matrix[x-2] + penalty[x-2];
+                                                    // path_metric[x] <= path_metric[x-2] + penalty[x-2];
+                                                    // path_metric[x+8] <= path_metric[x-2] + penalty[x-2];
                                                     for(k = 0; k < STAGES; k = k +1) begin
                                                         LLR_stage[x][k] <= LLR_stage[x-2][k];
                                                     end
@@ -367,8 +390,8 @@ always @(posedge sysclk or negedge sysres) begin
                                             2:begin
                                                 for(x=4;x<8;x=x+1) begin
                                                     tempU[x] <= ~tempU[x-4];
-                                                    path_matrix[x] <= path_matrix[x-4] + penalty[x-4];
-                                                    path_matrix[x+8] <= path_matrix[x-4] + penalty[x-4];
+                                                    // path_metric[x] <= path_metric[x-4] + penalty[x-4];
+                                                    // path_metric[x+8] <= path_metric[x-4] + penalty[x-4];
                                                     for(k = 0; k < STAGES; k = k +1) begin
                                                         LLR_stage[x][k] <= LLR_stage[x-4][k];
                                                     end
@@ -384,12 +407,13 @@ always @(posedge sysclk or negedge sysres) begin
                                             end
                                             3: begin
                                                 for (x = 0; x < L; x = x +1) begin
-                                                    if(penalty[x] == 0) begin
-                                                        path_matrix[x+8]<= path_matrix[x] + 1'b1;
-                                                    end
-                                                    else begin
-                                                        path_matrix[x+8]<= path_matrix[x] + penalty[x];
-                                                    end
+                                                    // if(penalty[x] == 0) begin
+                                                    //     path_metric[x+8]<= path_metric[x] + 5'd40;
+                                                    // end
+                                                    // else begin
+                                                    //     path_metric[x+8]<= path_metric[x] + llr_abs[x];
+                                                    // end
+                                                    // path_metric[x+8]<= path_metric[x] + penalty[x];
                                                 end
                                                 for(x=0; x< L; x= x+1)begin
                                                     for(k =0; k < 32; k=k+1)begin
@@ -435,7 +459,7 @@ always @(posedge sysclk or negedge sysres) begin
                     case (SoftCopyState)
                         0: begin
                             for (x = 0; x < 2*L; x = x +1) begin
-                                path_matrix[x]<= path_matrix[x] -lowestPM;
+                                path_metric[x]<= path_metric[x] -lowestPM;
                             end
                             for(k=0; k<L; k=k+1)begin
                                 for(x=0; x<L; x=x+1)begin
@@ -451,22 +475,40 @@ always @(posedge sysclk or negedge sysres) begin
                             SoftCopyState <= 1'b1;
                         end
                         1: begin
-                            for(x=0;x <L; x=x+1)begin 
-                                if(winnerFlag[x] == 1'b0)begin
-                                    for(k = 0; k < STAGES; k = k +1) begin
-                                        LLR_stage[x][k] <= tempLLR_stage[newPath[displacmentcount2]-8][k];
-                                    end
-                                    for(c=0;c<32;c=c+1) begin
-                                        if (c <= ps_cur_page) begin
-                                            PS_stage[x][c] <= tempPS_stage[newPath[displacmentcount2]-8][c];
-                                        end
-                                    end
-                                    path_matrix[x] <= path_matrix[newPath[displacmentcount2]];
-                                    path_matrix[x+8] <= path_matrix[newPath[displacmentcount2]];
-                                    tempU[x] <= ~tempU[newPath[displacmentcount2]-8];
-                                    displacmentcount2 = displacmentcount2+1'b1;
+                            if(i<0 ) begin
+                                for(k=0;k<STAGES;k=k+1)begin
+                                    LLR_stage[0][k] <= LLR_stage[1][k];
+                                    LLR_stage[1][k] <= LLR_stage[0][k];
                                 end
-                            end 
+                                for(c=0;c<32;c=c+1) begin
+                                    if (c <= ps_cur_page) begin
+                                        PS_stage[0][c] <= PS_stage[1][c];
+                                        PS_stage[1][c] <= PS_stage[0][c];
+                                    end
+                                end
+                                path_metric[1] <= path_metric[0];
+                                path_metric[0] <= path_metric[1];
+                                tempU[1] <= tempU[0];
+                                tempU[0] <= tempU[1];
+                            end
+                            else begin
+                                for(x=0;x <L; x=x+1)begin 
+                                    if(winnerFlag[x] == 1'b0)begin
+                                        for(k = 0; k < STAGES; k = k +1) begin
+                                            LLR_stage[x][k] <= tempLLR_stage[newPath[displacmentcount2]-8][k];
+                                        end
+                                        for(c=0;c<32;c=c+1) begin
+                                            if (c <= ps_cur_page) begin
+                                                PS_stage[x][c] <= tempPS_stage[newPath[displacmentcount2]-8][c];
+                                            end
+                                        end
+                                        path_metric[x] <= path_metric[newPath[displacmentcount2]];
+                                        path_metric[x+8] <= path_metric[newPath[displacmentcount2]];
+                                        tempU[x] <= ~tempU[newPath[displacmentcount2]-8];
+                                        displacmentcount2 = displacmentcount2+1'b1;
+                                    end
+                                end 
+                            end
                             writeEn <= 1'b1;
                             STATE <= PSupdate;
                         end
@@ -503,6 +545,7 @@ always @(posedge sysclk or negedge sysres) begin
                     COMPLETED <= 1'b1;
                     s <= 1'bz;
                     i<= 1'bz;
+                    DELAY1 <= 1'b0;
                 end
                 else if (DONE[s][0] == 1'b1 && DONE[s][1] == 1'b1) begin 
                     doneWriting <= 1'b0;
@@ -554,17 +597,33 @@ end
 
 
 reg [10:0] outputCount;
+reg [10:0] biterror[L-1:0];
+wire U_check_output;
+reg U_check_en;
 always @(posedge sysclk or negedge sysres) begin
     if (sysres == 1'b0) begin
         dout <= 1'b0;
         DELAY <= 1'b0;
         outputCount<=1'b0;
+        for(x = 0;x<L;x=x+1) begin
+            biterror[x] <= 1'b0;
+        end
+        U_check_en <= 1'b0;
     end
     else if (COMPLETED==1'b1 && readComplete[0] == 1'b0 && readComplete[1] == 1'b0) begin
         DELAY <= 1'b1;
-        outputCount <= outputCount +1'b1;
+        DELAY1 <= DELAY;
+        U_check_en <= 1'b1;
+        if(DELAY1 == 1'b1)begin
+            outputCount <= outputCount +1'b1;
+        end
         if (DELAY == 1'b1) begin
             dout <= U_feedback;
+            for(x =0;x<L;x=x+1) begin
+                if(U_check_output != dout[x])begin
+                    biterror[x] <= biterror[x] + 1'b1;
+                end
+            end
         end
         else begin
             dout <= 1'b0;
@@ -587,22 +646,22 @@ BitonicSort16V2 BitonicSort16V2_inst(
     .sysclk(sysclk),
     .sysres(sysres),
     .BS_en(BS_en),
-    .path_matrix0 (path_matrix[0]),
-    .path_matrix1 (path_matrix[1]),
-    .path_matrix2 (path_matrix[2]),
-    .path_matrix3 (path_matrix[3]),
-    .path_matrix4 (path_matrix[4]),
-    .path_matrix5 (path_matrix[5]),
-    .path_matrix6 (path_matrix[6]),
-    .path_matrix7 (path_matrix[7]),
-    .path_matrix8 (path_matrix[8]),
-    .path_matrix9 (path_matrix[9]),
-    .path_matrix10(path_matrix[10]),
-    .path_matrix11(path_matrix[11]),
-    .path_matrix12(path_matrix[12]),
-    .path_matrix13(path_matrix[13]),
-    .path_matrix14(path_matrix[14]),
-    .path_matrix15(path_matrix[15]),
+    .path_metric0 (path_metric[0]),
+    .path_metric1 (path_metric[1]),
+    .path_metric2 (path_metric[2]),
+    .path_metric3 (path_metric[3]),
+    .path_metric4 (path_metric[4]),
+    .path_metric5 (path_metric[5]),
+    .path_metric6 (path_metric[6]),
+    .path_metric7 (path_metric[7]),
+    .path_metric8 (path_metric[8]),
+    .path_metric9 (path_metric[9]),
+    .path_metric10(path_metric[10]),
+    .path_metric11(path_metric[11]),
+    .path_metric12(path_metric[12]),
+    .path_metric13(path_metric[13]),
+    .path_metric14(path_metric[14]),
+    .path_metric15(path_metric[15]),
     .index0(index[0]),
     .index1(index[1]),
     .index2(index[2]),
@@ -614,4 +673,10 @@ BitonicSort16V2 BitonicSort16V2_inst(
     .lowestPM(lowestPM),
     .BS_Updating(BS_Updating)
     );
+blk_mem_gen_2 U_check (
+  .clka(sysclk),    // input wire clka
+  .ena(U_check_en),      // input wire ena
+  .addra(outputCount),  // input wire [9 : 0] addra
+  .douta(U_check_output)  // output wire [0 : 0] douta
+);
 endmodule

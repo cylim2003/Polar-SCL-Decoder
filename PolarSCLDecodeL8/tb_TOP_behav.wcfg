@@ -11,15 +11,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="310870000000fs"></ZoomStartTime>
-      <ZoomEndTime time="323370000001fs"></ZoomEndTime>
-      <Cursor1Time time="315600000000fs"></Cursor1Time>
+      <ZoomStartTime time="327393333334fs"></ZoomStartTime>
+      <ZoomEndTime time="452893333335fs"></ZoomEndTime>
+      <Cursor1Time time="350310000000fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="209"></NameColumnWidth>
+      <NameColumnWidth column_width="204"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="150" />
+   <WVObjectSize size="156" />
    <wvobject fp_name="/tb_TOP/sysclk" type="logic">
       <obj_property name="ElementShortName">sysclk</obj_property>
       <obj_property name="ObjectShortName">sysclk</obj_property>
@@ -44,18 +44,77 @@
       <obj_property name="ElementShortName">COMPLETED</obj_property>
       <obj_property name="ObjectShortName">COMPLETED</obj_property>
    </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror" type="array">
+      <obj_property name="ElementShortName">biterror[7:0][10:0]</obj_property>
+      <obj_property name="ObjectShortName">biterror[7:0][10:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[7]" type="array">
+         <obj_property name="ElementShortName">[7][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[7][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[6]" type="array">
+         <obj_property name="ElementShortName">[6][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[6][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[5]" type="array">
+         <obj_property name="ElementShortName">[5][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[5][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[4]" type="array">
+         <obj_property name="ElementShortName">[4][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[4][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[3]" type="array">
+         <obj_property name="ElementShortName">[3][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[3][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[2]" type="array">
+         <obj_property name="ElementShortName">[2][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[2][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[1]" type="array">
+         <obj_property name="ElementShortName">[1][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[1][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror[0]" type="array">
+         <obj_property name="ElementShortName">[0][10:0]</obj_property>
+         <obj_property name="ObjectShortName">[0][10:0]</obj_property>
+         <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/outputCount" type="array">
+      <obj_property name="ElementShortName">outputCount[10:0]</obj_property>
+      <obj_property name="ObjectShortName">outputCount[10:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_check_output" type="logic">
+      <obj_property name="ElementShortName">U_check_output</obj_property>
+      <obj_property name="ObjectShortName">U_check_output</obj_property>
+   </wvobject>
    <wvobject fp_name="/tb_TOP/dout" type="array">
       <obj_property name="ElementShortName">dout[7:0]</obj_property>
       <obj_property name="ObjectShortName">dout[7:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/readComplete" type="array">
       <obj_property name="ElementShortName">readComplete[7:0]</obj_property>
       <obj_property name="ObjectShortName">readComplete[7:0]</obj_property>
    </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/ps_cur_page" type="array">
+      <obj_property name="ElementShortName">ps_cur_page[5:0]</obj_property>
+      <obj_property name="ObjectShortName">ps_cur_page[5:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage" type="array">
       <obj_property name="ElementShortName">PS_stage[7:0][31:0][2:0]</obj_property>
       <obj_property name="ObjectShortName">PS_stage[7:0][31:0][2:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/LLR_stage" type="array">
       <obj_property name="ElementShortName">LLR_stage[7:0][9:0][2:0]</obj_property>
@@ -111,13 +170,6 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/winnerFlag" type="array">
       <obj_property name="ElementShortName">winnerFlag[7:0]</obj_property>
       <obj_property name="ObjectShortName">winnerFlag[7:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/newPath" type="array">
-      <obj_property name="ElementShortName">newPath[7:0][3:0]</obj_property>
-      <obj_property name="ObjectShortName">newPath[7:0][3:0]</obj_property>
-      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/newPath" type="array">
       <obj_property name="ElementShortName">newPath[7:0][3:0]</obj_property>
@@ -128,6 +180,8 @@
       <obj_property name="ElementShortName">i[10:0]</obj_property>
       <obj_property name="ObjectShortName">i[10:0]</obj_property>
       <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="CustomSignalColor">#FF00FF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/s" type="array">
       <obj_property name="ElementShortName">s[4:0]</obj_property>
@@ -150,16 +204,139 @@
       <obj_property name="ElementShortName">L_a[7:0][7:0]</obj_property>
       <obj_property name="ObjectShortName">L_a[7:0][7:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[7]" type="array">
+         <obj_property name="ElementShortName">[7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[6]" type="array">
+         <obj_property name="ElementShortName">[6][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[6][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[5]" type="array">
+         <obj_property name="ElementShortName">[5][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[5][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[4]" type="array">
+         <obj_property name="ElementShortName">[4][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[4][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[3]" type="array">
+         <obj_property name="ElementShortName">[3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[3][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[2]" type="array">
+         <obj_property name="ElementShortName">[2][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[2][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[1]" type="array">
+         <obj_property name="ElementShortName">[1][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[1][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_a[0]" type="array">
+         <obj_property name="ElementShortName">[0][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[0][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b" type="array">
       <obj_property name="ElementShortName">L_b[7:0][7:0]</obj_property>
       <obj_property name="ObjectShortName">L_b[7:0][7:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[7]" type="array">
+         <obj_property name="ElementShortName">[7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[6]" type="array">
+         <obj_property name="ElementShortName">[6][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[6][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[5]" type="array">
+         <obj_property name="ElementShortName">[5][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[5][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[4]" type="array">
+         <obj_property name="ElementShortName">[4][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[4][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[3]" type="array">
+         <obj_property name="ElementShortName">[3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[3][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[2]" type="array">
+         <obj_property name="ElementShortName">[2][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[2][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[1]" type="array">
+         <obj_property name="ElementShortName">[1][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[1][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_b[0]" type="array">
+         <obj_property name="ElementShortName">[0][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[0][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out" type="array">
       <obj_property name="ElementShortName">L_out[7:0][7:0]</obj_property>
       <obj_property name="ObjectShortName">L_out[7:0][7:0]</obj_property>
       <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[7]" type="array">
+         <obj_property name="ElementShortName">[7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[6]" type="array">
+         <obj_property name="ElementShortName">[6][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[6][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[5]" type="array">
+         <obj_property name="ElementShortName">[5][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[5][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[4]" type="array">
+         <obj_property name="ElementShortName">[4][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[4][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[3]" type="array">
+         <obj_property name="ElementShortName">[3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[3][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[2]" type="array">
+         <obj_property name="ElementShortName">[2][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[2][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[1]" type="array">
+         <obj_property name="ElementShortName">[1][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[1][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out[0]" type="array">
+         <obj_property name="ElementShortName">[0][7:0]</obj_property>
+         <obj_property name="ObjectShortName">[0][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PE_GEN[4].Polar_PE_inst /abs_a" type="array">
       <obj_property name="ElementShortName">abs_a[8:0]</obj_property>
@@ -195,11 +372,16 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_feedback" type="array">
       <obj_property name="ElementShortName">U_feedback[7:0]</obj_property>
       <obj_property name="ObjectShortName">U_feedback[7:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/tempU" type="array">
+      <obj_property name="ElementShortName">tempU[7:0]</obj_property>
+      <obj_property name="ObjectShortName">tempU[7:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[1].PartialSum_inst /stageAddrA" type="array">
       <obj_property name="ElementShortName">stageAddrA[9:0][4:0]</obj_property>
       <obj_property name="ObjectShortName">stageAddrA[9:0][4:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /temp_douta" type="array">
       <obj_property name="ElementShortName">temp_douta[31:0]</obj_property>
@@ -262,7 +444,6 @@
       <obj_property name="ElementShortName">path_matrix[15:0][31:0]</obj_property>
       <obj_property name="ObjectShortName">path_matrix[15:0][31:0]</obj_property>
       <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
-      <obj_property name="isExpanded"></obj_property>
       <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/path_matrix[15]" type="array">
          <obj_property name="ElementShortName">[15][31:0]</obj_property>
          <obj_property name="ObjectShortName">[15][31:0]</obj_property>
@@ -366,6 +547,136 @@
       <obj_property name="ObjectShortName">mem[31:0][31:0]</obj_property>
       <obj_property name="CustomSignalColor">#800080</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[31]" type="array">
+         <obj_property name="ElementShortName">[31][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[31][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[30]" type="array">
+         <obj_property name="ElementShortName">[30][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[30][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[29]" type="array">
+         <obj_property name="ElementShortName">[29][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[29][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[28]" type="array">
+         <obj_property name="ElementShortName">[28][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[28][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[27]" type="array">
+         <obj_property name="ElementShortName">[27][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[27][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[26]" type="array">
+         <obj_property name="ElementShortName">[26][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[26][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[25]" type="array">
+         <obj_property name="ElementShortName">[25][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[25][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[24]" type="array">
+         <obj_property name="ElementShortName">[24][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[24][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[23]" type="array">
+         <obj_property name="ElementShortName">[23][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[23][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[22]" type="array">
+         <obj_property name="ElementShortName">[22][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[22][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[21]" type="array">
+         <obj_property name="ElementShortName">[21][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[21][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[20]" type="array">
+         <obj_property name="ElementShortName">[20][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[20][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[19]" type="array">
+         <obj_property name="ElementShortName">[19][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[19][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[18]" type="array">
+         <obj_property name="ElementShortName">[18][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[18][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[17]" type="array">
+         <obj_property name="ElementShortName">[17][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[17][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[16]" type="array">
+         <obj_property name="ElementShortName">[16][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[16][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[15]" type="array">
+         <obj_property name="ElementShortName">[15][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[15][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[14]" type="array">
+         <obj_property name="ElementShortName">[14][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[14][31:0]</obj_property>
+         <obj_property name="isExpanded"></obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[13]" type="array">
+         <obj_property name="ElementShortName">[13][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[13][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[12]" type="array">
+         <obj_property name="ElementShortName">[12][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[12][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[11]" type="array">
+         <obj_property name="ElementShortName">[11][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[11][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[10]" type="array">
+         <obj_property name="ElementShortName">[10][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[10][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[9]" type="array">
+         <obj_property name="ElementShortName">[9][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[9][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[8]" type="array">
+         <obj_property name="ElementShortName">[8][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[8][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[7]" type="array">
+         <obj_property name="ElementShortName">[7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[7][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[6]" type="array">
+         <obj_property name="ElementShortName">[6][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[6][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[5]" type="array">
+         <obj_property name="ElementShortName">[5][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[5][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[4]" type="array">
+         <obj_property name="ElementShortName">[4][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[4][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[3]" type="array">
+         <obj_property name="ElementShortName">[3][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[3][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[2]" type="array">
+         <obj_property name="ElementShortName">[2][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[2][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[1]" type="array">
+         <obj_property name="ElementShortName">[1][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[1][31:0]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[0].Partial_Sum_RAM_inst /mem[0]" type="array">
+         <obj_property name="ElementShortName">[0][31:0]</obj_property>
+         <obj_property name="ObjectShortName">[0][31:0]</obj_property>
+      </wvobject>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[1].Partial_Sum_RAM_inst /mem" type="array">
       <obj_property name="ElementShortName">mem[31:0][31:0]</obj_property>
@@ -708,6 +1019,7 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/ps_cur_page" type="array">
       <obj_property name="ElementShortName">ps_cur_page[5:0]</obj_property>
       <obj_property name="ObjectShortName">ps_cur_page[5:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/i" type="array">
       <obj_property name="ElementShortName">i[10:0]</obj_property>
@@ -722,49 +1034,15 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage" type="array">
       <obj_property name="ElementShortName">PS_stage[7:0][31:0][2:0]</obj_property>
       <obj_property name="ObjectShortName">PS_stage[7:0][31:0][2:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[7]" type="array">
-         <obj_property name="ElementShortName">[7][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[7][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[6]" type="array">
-         <obj_property name="ElementShortName">[6][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[6][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[5]" type="array">
-         <obj_property name="ElementShortName">[5][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[5][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[4]" type="array">
-         <obj_property name="ElementShortName">[4][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[4][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[3]" type="array">
-         <obj_property name="ElementShortName">[3][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[3][31:0][2:0]</obj_property>
-         <obj_property name="isExpanded"></obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[2]" type="array">
-         <obj_property name="ElementShortName">[2][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[2][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[1]" type="array">
-         <obj_property name="ElementShortName">[1][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[1][31:0][2:0]</obj_property>
-      </wvobject>
-      <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/PS_stage[0]" type="array">
-         <obj_property name="ElementShortName">[0][31:0][2:0]</obj_property>
-         <obj_property name="ObjectShortName">[0][31:0][2:0]</obj_property>
-      </wvobject>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_feedback" type="array">
       <obj_property name="ElementShortName">U_feedback[7:0]</obj_property>
       <obj_property name="ObjectShortName">U_feedback[7:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/winnerFlag" type="array">
       <obj_property name="ElementShortName">winnerFlag[7:0]</obj_property>
       <obj_property name="ObjectShortName">winnerFlag[7:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/newPath" type="array">
       <obj_property name="ElementShortName">newPath[7:0][3:0]</obj_property>
@@ -779,5 +1057,13 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/lowestPM" type="array">
       <obj_property name="ElementShortName">lowestPM[31:0]</obj_property>
       <obj_property name="ObjectShortName">lowestPM[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/outputCount" type="array">
+      <obj_property name="ElementShortName">outputCount[10:0]</obj_property>
+      <obj_property name="ObjectShortName">outputCount[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/tempU" type="array">
+      <obj_property name="ElementShortName">tempU[7:0]</obj_property>
+      <obj_property name="ObjectShortName">tempU[7:0]</obj_property>
    </wvobject>
 </wave_config>

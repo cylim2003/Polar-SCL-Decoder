@@ -4,22 +4,22 @@ module BitonicSort16V2(
     input wire sysclk,
     input wire sysres,
     input wire BS_en,
-    input wire [31:0] path_matrix0,
-    input wire [31:0] path_matrix1,
-    input wire [31:0] path_matrix2,
-    input wire [31:0] path_matrix3,
-    input wire [31:0] path_matrix4,
-    input wire [31:0] path_matrix5,
-    input wire [31:0] path_matrix6,
-    input wire [31:0] path_matrix7,
-    input wire [31:0] path_matrix8,
-    input wire [31:0] path_matrix9,
-    input wire [31:0] path_matrix10,
-    input wire [31:0] path_matrix11,
-    input wire [31:0] path_matrix12,
-    input wire [31:0] path_matrix13,
-    input wire [31:0] path_matrix14,
-    input wire [31:0] path_matrix15,
+    input wire [31:0] path_metric0,
+    input wire [31:0] path_metric1,
+    input wire [31:0] path_metric2,
+    input wire [31:0] path_metric3,
+    input wire [31:0] path_metric4,
+    input wire [31:0] path_metric5,
+    input wire [31:0] path_metric6,
+    input wire [31:0] path_metric7,
+    input wire [31:0] path_metric8,
+    input wire [31:0] path_metric9,
+    input wire [31:0] path_metric10,
+    input wire [31:0] path_metric11,
+    input wire [31:0] path_metric12,
+    input wire [31:0] path_metric13,
+    input wire [31:0] path_metric14,
+    input wire [31:0] path_metric15,
     output wire [3:0] index7,
     output wire [3:0] index6,
     output wire [3:0] index5,
@@ -65,22 +65,22 @@ always@(posedge sysclk or negedge sysres)begin
     end    
     else if(BS_en == 1'b1) begin
         BS_Updating <=1'b1;
-        PMindex[0] <= {path_matrix0, 4'd0};
-        PMindex[1] <= {path_matrix1, 4'd1};
-        PMindex[2] <= {path_matrix2, 4'd2};
-        PMindex[3] <= {path_matrix3, 4'd3};
-        PMindex[4] <= {path_matrix4, 4'd4};
-        PMindex[5] <= {path_matrix5, 4'd5};
-        PMindex[6] <= {path_matrix6, 4'd6};
-        PMindex[7] <= {path_matrix7, 4'd7};
-        PMindex[8] <= {path_matrix8, 4'd8};
-        PMindex[9] <= {path_matrix9, 4'd9};
-        PMindex[10] <= {path_matrix10, 4'd10};
-        PMindex[11] <= {path_matrix11, 4'd11};
-        PMindex[12] <= {path_matrix12, 4'd12};
-        PMindex[13] <= {path_matrix13, 4'd13};
-        PMindex[14] <= {path_matrix14, 4'd14};
-        PMindex[15] <= {path_matrix15, 4'd15};
+        PMindex[0] <= {path_metric0, 4'd0};
+        PMindex[1] <= {path_metric1, 4'd1};
+        PMindex[2] <= {path_metric2, 4'd2};
+        PMindex[3] <= {path_metric3, 4'd3};
+        PMindex[4] <= {path_metric4, 4'd4};
+        PMindex[5] <= {path_metric5, 4'd5};
+        PMindex[6] <= {path_metric6, 4'd6};
+        PMindex[7] <= {path_metric7, 4'd7};
+        PMindex[8] <= {path_metric8, 4'd8};
+        PMindex[9] <= {path_metric9, 4'd9};
+        PMindex[10] <= {path_metric10, 4'd10};
+        PMindex[11] <= {path_metric11, 4'd11};
+        PMindex[12] <= {path_metric12, 4'd12};
+        PMindex[13] <= {path_metric13, 4'd13};
+        PMindex[14] <= {path_metric14, 4'd14};
+        PMindex[15] <= {path_metric15, 4'd15};
     end
     else if (BS_Updating == 1'b1) begin
         case (count)
