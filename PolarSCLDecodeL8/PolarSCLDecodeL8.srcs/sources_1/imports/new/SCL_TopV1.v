@@ -600,10 +600,12 @@ reg [10:0] outputCount;
 reg [10:0] biterror[L-1:0];
 wire U_check_output;
 reg U_check_en;
+reg DELAYread;
 always @(posedge sysclk or negedge sysres) begin
     if (sysres == 1'b0) begin
         dout <= 1'b0;
         DELAY <= 1'b0;
+        DELAYread <= 1'b0;
         outputCount<=1'b0;
         for(x = 0;x<L;x=x+1) begin
             biterror[x] <= 1'b0;
@@ -612,9 +614,9 @@ always @(posedge sysclk or negedge sysres) begin
     end
     else if (COMPLETED==1'b1 && readComplete[0] == 1'b0 && readComplete[1] == 1'b0) begin
         DELAY <= 1'b1;
-        DELAY1 <= DELAY;
+        DELAYread <= DELAY;
         U_check_en <= 1'b1;
-        if(DELAY1 == 1'b1)begin
+        if(DELAYread == 1'b1)begin
             outputCount <= outputCount +1'b1;
         end
         if (DELAY == 1'b1) begin
