@@ -65,22 +65,22 @@ always @(posedge sysclk or negedge sysres) begin
         DELAY1 <= 1'b0;
     end
     else if(DELAY1 == 1'b0 && BS_Updating == 1'b0) begin
-        path_matrix0 <= $random%32;
-        path_matrix1 <=  $random%32;
-        path_matrix2 <=  $random%32;
-        path_matrix3 <=  $random%32;
-        path_matrix4 <=  $random%32;
-        path_matrix5 <=  $random%32;
-        path_matrix6 <=  $random%32;
-        path_matrix7 <=  $random%32;
-        path_matrix8 <=  $random%32;
-        path_matrix9 <=  $random%32;
-        path_matrix10 <= $random%32;
-        path_matrix11 <= $random%32;
-        path_matrix12 <= $random%32;
-        path_matrix13 <= $random%32;
-        path_matrix14 <= $random%32;
-        path_matrix15 <= $random%32;
+        path_matrix0 <= $random>>25;
+        path_matrix1 <= $random>>25;
+        path_matrix2 <= $random>>25;
+        path_matrix3 <= $random>>25;
+        path_matrix4 <= $random>>25;
+        path_matrix5 <= $random>>25;
+        path_matrix6 <= $random>>25;
+        path_matrix7 <= $random>>25;
+        path_matrix8 <= $random>>25;
+        path_matrix9 <= $random>>25;
+        path_matrix10 <=$random>>25;
+        path_matrix11 <=$random>>25;
+        path_matrix12 <=$random>>25;
+        path_matrix13 <=$random>>25;
+        path_matrix14 <=$random>>25;
+        path_matrix15 <=$random>>25;
         BS_en <= 1'b1; 
         DELAY1 <= 1'b1;
     end
@@ -93,7 +93,9 @@ always @(posedge sysclk or negedge sysres) begin
     end
 end
 
-BitonicSort16 BitonicSort_inst(
+wire [31:0] lowestPM;
+
+BitonicSort16V2 BitonicSort_inst(
     .sysclk(sysclk),
     .sysres(sysres),
     .BS_en(BS_en),
@@ -121,6 +123,7 @@ BitonicSort16 BitonicSort_inst(
     .index5(index5),
     .index6(index6),
     .index7(index7),
+    .lowestPM(lowestPM),
     .BS_Updating(BS_Updating)
     );
 

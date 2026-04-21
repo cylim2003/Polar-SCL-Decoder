@@ -19,13 +19,16 @@ module Partial_SumV3#(
     input wire [31:0] crossTempU,
     input wire [31:0] pathInputdouta,
     input wire [31:0] pathInputdoutb,
+    input wire [31:0] pathReadInput,
     output wire [31:0] pathOutputdouta,
     output wire [31:0] pathOutputdoutb,
+    output wire [31:0] pathReadOutput,
+    output wire [5:0] updateRamPageOffset,
     output reg [31:0] tempU,
     output reg isUpdating,
     output reg readComplete,
     output reg U_feedback,
-    output reg [31:0] current_RamPage
+    output reg [5:0] current_RamPage
     );
 
 genvar z;
@@ -84,11 +87,11 @@ wire[5:0] NonValidramPage; // 32 ramPage total;
 wire [STAGES:0] updateBase; 
 wire[5:0] updateRamPage;
 wire [4:0] updateOffset; //0-31 
-wire [5:0] updateRamPageOffset; //1-16 rampage total
+// wire [5:0] updateRamPageOffset; //1-16 rampage total
 wire [4:0] stride;
 
-wire [31:0] current_RamPage;
-assign current_RamPage = (COMPLETED)? (tempramPageCount) :(updateRamPage +ramPageCountLow);
+wire [5:0] current_RamPage;
+assign current_RamPage = (COMPLETED)? (tempramPageCount) :(updateRamPage +ramPageCountLow -2);
 
 wire [31:0] douta [STAGES-1:0];
 wire [31:0] doutb [STAGES-1:0];
@@ -112,6 +115,7 @@ assign updateRamPage = updateBase[STAGES:5];
 assign updateRamPageOffset = (current_s >= 5) ? (1 << (current_s-5)) : 1;
 
 assign pathOutputdouta = douta[current_s];
+assign pathReadOutput = douta[current_s];
 assign pathOutputdoutb = doutb[current_s];
 
 always@(posedge sysclk or negedge sysres) begin
@@ -201,6 +205,9 @@ always@(posedge sysclk or negedge sysres) begin
         end
         else if (updateDelay == 1'b1 && i[current_s] == 1'b1) begin
             if (count < ((1<<current_s))) begin
+                // if(i[4:0]==5'd31) begin
+                //     tempU <= 5'd0;
+                // end
                 stageAddrA[current_s] <= updateRamPage +ramPageCountLow; //LowerRam Read
                 stageAddrB[current_s] <= updateRamPage +updateRamPageOffset+ramPageCountLow;
                 stageAddrA[current_s+1] <= updateRamPage +ramPageCountHigh;
@@ -211,25 +218,15 @@ always@(posedge sysclk or negedge sysres) begin
                 DELAY3 <= DELAY2;
                 DELAY2 <= DELAY1;
                 DELAY1 <= 1'b1;
-                if(DELAY2 == 1'b1) begin
-                    // if(((updateRamPage + updateRamPageOffset +ramPageCountLow-1)< NonValidramPage)&&current_s>4) begin
-                    //     temp_doutb<= pathInputdoutb;
-                    // end
-                    // else begin
-                        temp_doutb <= doutb[current_s];
-                    // end
-                    // if (((updateRamPage +ramPageCountLow-2) < NonValidramPage)&&current_s>4) begin
-                    //     temp_douta<= pathInputdouta;
-                    // end
-                    // else begin
-                    //     temp_douta <= douta[current_s];
-                    // end
-                        temp_douta<= pathInputdouta;
-                    // temp_doutb <= doutb[current_s];
-                    // temp_douta <= douta[current_s];
+            if(DELAY2 == 1'b1) begin
+                    temp_doutb <= doutb[current_s];
                     if(current_s<5) begin
                         // dina[current_s+1] <= douta[current_s+1]; 
+                        temp_douta<= douta[current_s];
                         dina[current_s+1] <= 32'b0; 
+                    end
+                    else begin
+                        temp_douta<= pathInputdouta;
                     end
                 end
                 if(DELAY3 == 1'b1) begin    
@@ -301,7 +298,7 @@ always@(posedge sysclk or negedge sysres) begin
             wea <= 1'b0;
             web <= 1'b0;
             stageAddrA[0] <= ramPageCount;
-            temp_douta <= pathInputdouta;
+            temp_douta <= pathReadInput;
             DELAY1 <= 1'b1;
             if (count[4:0] == 5'd28) begin
                 ramPageCount <= ramPageCount + 1'b1;
