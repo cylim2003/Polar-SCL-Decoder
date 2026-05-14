@@ -31,8 +31,8 @@ reg [1:0] CONTROL_DELAY3;
 reg [1:0] CONTROL_DELAY4;
 reg [10:0] i; //max 1024
 reg [4:0] s; //max 10 
-reg [31:0] L_a[L-1:0];
-reg [31:0] L_b[L-1:0];
+wire [31:0] L_a[L-1:0];
+wire [31:0] L_b[L-1:0];
 wire [3:0] U_feedback [L-1:0];
 wire sel_g;
 wire signed [31:0] L_out[L-1:0];
@@ -43,6 +43,17 @@ wire [31:0] doutb [0:STAGES][L-1:0];
 integer x;
 integer k;
 integer c;
+genvar v;
+genvar t;
+genvar a;
+genvar z;
+genvar y;
+generate
+    for (v=0;v<L;v=v+1) begin
+        assign L_a[v] = douta[s+1][LLR_stage[v][s]];
+        assign L_b[v] = doutb[s+1][LLR_stage[v][s]];
+    end
+endgenerate
 reg readEn;     
 reg writeEn;    
 reg doneWriting;
@@ -81,11 +92,6 @@ wire [5:0] updateRamPageOffset[L-1:0];
 wire [31:0] lowestPM;
 assign ps_cur_page = i[STAGES:5];
 reg DELAY1;
-genvar v;
-genvar t;
-genvar a;
-genvar z;
-genvar y;
 
 generate
     for(t=0;t<L;t=t+1) begin
@@ -207,8 +213,8 @@ always @(posedge sysclk or negedge sysres) begin
         for (x = 0; x < L; x = x +1) begin
             din[x] <= 8'd0;
             tempU[x] <= 1'b0;
-            L_a[x] <= 8'b0;
-            L_b[x] <= 8'b0;
+            // L_a[x] <= 8'b0;
+            // L_b[x] <= 8'b0;
             newPath[x] <= 1'b0;
             for(k=0; k < STAGES;k = k +1)begin
                 LLR_stage[x][k] <= 2'b0 + x;
@@ -272,19 +278,21 @@ always @(posedge sysclk or negedge sysres) begin
                 case (STATE)
                     READ: begin
                         DELAY1 <= 1'b0;
-                        if(CONTROL_DELAY2 == S_WRITE) begin //T0-> readPS T1 -> wait T2 -> Read LLr T3 wait T4 -> write LLR
+                        if(CONTROL_DELAY3 == S_WRITE) begin //T0-> readPS T1 -> wait T2 -> Read LLr T3 wait T4 -> write LLR
                             CONTROL[s+1] <= S_READ;
                         end
-                        CONTROL_DELAY4 <= CONTROL_DELAY3;
-                        if (CONTROL_DELAY3 == S_WRITE) begin
+                        if (CONTROL_DELAY1 == S_WRITE) begin
                             STATE <= JUDGE;
+                            // for (x = 0; x < L; x = x +1) begin
+                            //     tempU[x] <= (L_out[x][7])?1'b1:1'b0;
+                            // end
                         end
+                        CONTROL_DELAY4 <= CONTROL_DELAY3;
                         CONTROL_DELAY3 <= CONTROL_DELAY2;
                         CONTROL_DELAY2 <= CONTROL_DELAY1;
                         CONTROL_DELAY1 <= S_WRITE;
                         doneWriting <=1'b0;
-                        // if (sel_g == 1'b1&& CONTROL_DELAY2 == S_READ) begin
-                        if (sel_g == 1'b1) begin
+                        if (sel_g == 1'b1 && Qcheck == 1'b1) begin
                             readEn <= 1'b1;
                         end
                         else begin
@@ -300,15 +308,11 @@ always @(posedge sysclk or negedge sysres) begin
                         else begin
                             s_next <= 1'b1;
                         end
-                        for (x = 0; x < L; x = x + 1 )begin
-                            L_a[x] <= douta[s+1][LLR_stage[x][0]];
-                            L_b[x] <= doutb[s+1][LLR_stage[x][0]];
-                        end
                     end
                     JUDGE: begin
-                        if (isUpdating[0] == 1'b0 && isUpdating[1] == 1'b0 && writeEn == 1'b0 && doneWriting == 1'b0) begin
+                        if (isUpdating[0] == 1'b0 && writeEn == 1'b0 && doneWriting == 1'b0) begin
                             readEn <= 1'b0;
-                            if (readEn == 1'b0) begin
+                            // if (readEn == 1'b0) begin
                                 if(Qcheck == 1'b0) begin    //all pathmatrix penalty
                                     for (x = 0; x < L; x = x +1) begin
                                         tempU[x] <= 1'b0;
@@ -354,8 +358,6 @@ always @(posedge sysclk or negedge sysres) begin
                                         case(splitPath) 
                                             0: begin
                                                 tempU[1] <= ~tempU[0];
-                                                // path_metric[1] <= path_metric[0] + penalty[0];
-                                                // path_metric[9] <= path_metric[0] + penalty[0];
                                                 for(k = 0; k < STAGES; k = k +1) begin
                                                     LLR_stage[1][k] <= LLR_stage[0][k];
                                                 end
@@ -371,8 +373,6 @@ always @(posedge sysclk or negedge sysres) begin
                                             1: begin
                                                 for(x=2;x<4;x=x+1) begin
                                                     tempU[x] <= ~tempU[x-2];
-                                                    // path_metric[x] <= path_metric[x-2] + penalty[x-2];
-                                                    // path_metric[x+8] <= path_metric[x-2] + penalty[x-2];
                                                     for(k = 0; k < STAGES; k = k +1) begin
                                                         LLR_stage[x][k] <= LLR_stage[x-2][k];
                                                     end
@@ -389,8 +389,6 @@ always @(posedge sysclk or negedge sysres) begin
                                             2:begin
                                                 for(x=4;x<8;x=x+1) begin
                                                     tempU[x] <= ~tempU[x-4];
-                                                    // path_metric[x] <= path_metric[x-4] + penalty[x-4];
-                                                    // path_metric[x+8] <= path_metric[x-4] + penalty[x-4];
                                                     for(k = 0; k < STAGES; k = k +1) begin
                                                         LLR_stage[x][k] <= LLR_stage[x-4][k];
                                                     end
@@ -405,15 +403,6 @@ always @(posedge sysclk or negedge sysres) begin
                                                 splitPath <= splitPath + 1'b1;
                                             end
                                             3: begin
-                                                for (x = 0; x < L; x = x +1) begin
-                                                    // if(penalty[x] == 0) begin
-                                                    //     path_metric[x+8]<= path_metric[x] + 5'd40;
-                                                    // end
-                                                    // else begin
-                                                    //     path_metric[x+8]<= path_metric[x] + llr_abs[x];
-                                                    // end
-                                                    // path_metric[x+8]<= path_metric[x] + penalty[x];
-                                                end
                                                 for(x=0; x< L; x= x+1)begin
                                                     for(k =0; k < 32; k=k+1)begin
                                                         tempPS_stage[x][k] <= PS_stage[x][k];
@@ -430,7 +419,7 @@ always @(posedge sysclk or negedge sysres) begin
                                         endcase
                                     end
                                 end
-                            end
+                            // end
                         end
                     end
                     BSort: begin
@@ -557,16 +546,14 @@ always @(posedge sysclk or negedge sysres) begin
                     for (x = 0; x < L; x = x +1) begin
                         din[x] <= 8'd0;
                         LLR_stage[x][s-1]<= x;
-                        // LLR_stage[x][s]<= x;
                     end
                     s <= s-1'b1;
                     readEn <= 1'b0;
                     writeEn <= 1'b0;
                 end
                 else begin
-                    if(CONTROL_DELAY2 == S_WRITE) begin //T0-> readPS T1 -> wait T2 -> Read LLr T3 wait T4 -> write LLR
-                        CONTROL[s+1] <= S_READ;
-                    end
+                    CONTROL[s+1] <= S_READ;
+
                     // if (sel_g == 1'b1 && CONTROL_DELAY2 == S_WRITE) begin
                     if (sel_g == 1'b1) begin
                         readEn <= 1'b1; 
@@ -574,15 +561,10 @@ always @(posedge sysclk or negedge sysres) begin
                     else begin
                         readEn <= 1'b0;
                     end
-
-                    for (x = 0; x < L; x = x + 1 )begin
-                        L_a[x] <= douta[s+1][LLR_stage[x][s]];
-                        L_b[x] <= doutb[s+1][LLR_stage[x][s]];
-                    end
                     for (x = 0; x < L; x = x +1) begin
                         din[x] <= L_out[x];
                     end
-                    CONTROL[s] <= CONTROL_DELAY4;
+                    CONTROL[s] <= CONTROL_DELAY1;
                     CONTROL_DELAY4 <= CONTROL_DELAY3;
                     CONTROL_DELAY3 <= CONTROL_DELAY2;
                     CONTROL_DELAY2 <= CONTROL_DELAY1;
