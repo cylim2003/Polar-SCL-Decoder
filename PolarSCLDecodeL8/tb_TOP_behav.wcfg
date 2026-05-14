@@ -11,15 +11,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="345250500000fs"></ZoomStartTime>
-      <ZoomEndTime time="345744000001fs"></ZoomEndTime>
-      <Cursor1Time time="345450500000fs"></Cursor1Time>
+      <ZoomStartTime time="0fs"></ZoomStartTime>
+      <ZoomEndTime time="1308000000001fs"></ZoomEndTime>
+      <Cursor1Time time="268805000000fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="184"></NameColumnWidth>
+      <NameColumnWidth column_width="179"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="155" />
+   <WVObjectSize size="173" />
    <wvobject fp_name="/tb_TOP/sysclk" type="logic">
       <obj_property name="ElementShortName">sysclk</obj_property>
       <obj_property name="ObjectShortName">sysclk</obj_property>
@@ -51,6 +51,7 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/biterror" type="array">
       <obj_property name="ElementShortName">biterror[7:0][10:0]</obj_property>
       <obj_property name="ObjectShortName">biterror[7:0][10:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/outputCount" type="array">
       <obj_property name="ElementShortName">outputCount[10:0]</obj_property>
@@ -65,6 +66,23 @@
       <obj_property name="ElementShortName">dout[7:0]</obj_property>
       <obj_property name="ObjectShortName">dout[7:0]</obj_property>
       <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_feedback" type="array">
+      <obj_property name="ElementShortName">U_feedback[7:0][3:0]</obj_property>
+      <obj_property name="ObjectShortName">U_feedback[7:0][3:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /pathReadInput" type="array">
+      <obj_property name="ElementShortName">pathReadInput[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pathReadInput[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /temp_douta" type="array">
+      <obj_property name="ElementShortName">temp_douta[31:0]</obj_property>
+      <obj_property name="ObjectShortName">temp_douta[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /douta" type="array">
+      <obj_property name="ElementShortName">douta[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">douta[9:0][31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/readComplete" type="array">
       <obj_property name="ElementShortName">readComplete[31:0]</obj_property>
@@ -201,21 +219,66 @@
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/tempU" type="array">
       <obj_property name="ElementShortName">tempU[7:0]</obj_property>
       <obj_property name="ObjectShortName">tempU[7:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/L_out" type="array">
       <obj_property name="ElementShortName">L_out[7:0][31:0]</obj_property>
       <obj_property name="ObjectShortName">L_out[7:0][31:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
    </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /writeEn" type="logic">
+      <obj_property name="ElementShortName">writeEn</obj_property>
+      <obj_property name="ObjectShortName">writeEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/readEn" type="logic">
+      <obj_property name="ElementShortName">readEn</obj_property>
+      <obj_property name="ObjectShortName">readEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /ramPage" type="array">
+      <obj_property name="ElementShortName">ramPage[5:0]</obj_property>
+      <obj_property name="ObjectShortName">ramPage[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /ramPageCount" type="array">
+      <obj_property name="ElementShortName">ramPageCount[5:0]</obj_property>
+      <obj_property name="ObjectShortName">ramPageCount[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /ramPageCountLow" type="array">
+      <obj_property name="ElementShortName">ramPageCountLow[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ramPageCountLow[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /stageAddrA" type="array">
+      <obj_property name="ElementShortName">stageAddrA[9:0][4:0]</obj_property>
+      <obj_property name="ObjectShortName">stageAddrA[9:0][4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /stageAddrB" type="array">
+      <obj_property name="ElementShortName">stageAddrB[9:0][4:0]</obj_property>
+      <obj_property name="ObjectShortName">stageAddrB[9:0][4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /douta" type="array">
+      <obj_property name="ElementShortName">douta[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">douta[9:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /doutb" type="array">
+      <obj_property name="ElementShortName">doutb[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">doutb[9:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /dina" type="array">
+      <obj_property name="ElementShortName">dina[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">dina[9:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /dinb" type="array">
+      <obj_property name="ElementShortName">dinb[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">dinb[9:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /pathInputdouta" type="array">
+      <obj_property name="ElementShortName">pathInputdouta[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pathInputdouta[31:0]</obj_property>
+   </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_feedback" type="array">
       <obj_property name="ElementShortName">U_feedback[7:0][3:0]</obj_property>
       <obj_property name="ObjectShortName">U_feedback[7:0][3:0]</obj_property>
       <obj_property name="CustomSignalColor">#FAAFBE</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
-   </wvobject>
-   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\genblk4[0].RAM_GEN[6].LLR_RAM_inst /RamStage0_inst/mem" type="array">
-      <obj_property name="ElementShortName">mem[31:0][31:0]</obj_property>
-      <obj_property name="ObjectShortName">mem[31:0][31:0]</obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/Qcheck" type="logic">
       <obj_property name="ElementShortName">Qcheck</obj_property>
@@ -318,7 +381,6 @@
       <obj_property name="ObjectShortName">mem[31:0][31:0]</obj_property>
       <obj_property name="CustomSignalColor">#800080</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
-      <obj_property name="isExpanded"></obj_property>
    </wvobject>
    <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /\Partial_Sum_RAM[1].Partial_Sum_RAM_inst /mem" type="array">
       <obj_property name="ElementShortName">mem[31:0][31:0]</obj_property>
@@ -708,8 +770,20 @@
       <obj_property name="ElementShortName">tempU[7:0]</obj_property>
       <obj_property name="ObjectShortName">tempU[7:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\genblk4[0].RAM_GEN[6].LLR_RAM_inst /RamStage0_inst/mem" type="array">
-      <obj_property name="ElementShortName">mem[31:0][31:0]</obj_property>
-      <obj_property name="ObjectShortName">mem[31:0][31:0]</obj_property>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/readEn" type="logic">
+      <obj_property name="ElementShortName">readEn</obj_property>
+      <obj_property name="ObjectShortName">readEn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /douta" type="array">
+      <obj_property name="ElementShortName">douta[9:0][31:0]</obj_property>
+      <obj_property name="ObjectShortName">douta[9:0][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/\PS_GEN[0].PartialSum_inst /stageAddrA" type="array">
+      <obj_property name="ElementShortName">stageAddrA[9:0][4:0]</obj_property>
+      <obj_property name="ObjectShortName">stageAddrA[9:0][4:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_TOP/SCL_TopV1_inst/U_feedback" type="array">
+      <obj_property name="ElementShortName">U_feedback[7:0][3:0]</obj_property>
+      <obj_property name="ObjectShortName">U_feedback[7:0][3:0]</obj_property>
    </wvobject>
 </wave_config>
