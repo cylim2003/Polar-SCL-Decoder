@@ -17,29 +17,29 @@ module SCL_TopV1#(
 )(
     input wire sysclk,
     input wire sysres,
-    input wire [7:0] LLR,
+    input wire [31:0] LLR,
     // output reg [N-1:0] U,
     output reg [L-1:0] dout,
     output reg COMPLETED,
     output wire [L-1:0] readComplete
     );
 
-reg [7:0] din[L-1:0];
+reg [31:0] din[L-1:0];
 reg [1:0] CONTROL_DELAY1;
 reg [1:0] CONTROL_DELAY2;
 reg [1:0] CONTROL_DELAY3;
 reg [1:0] CONTROL_DELAY4;
 reg [10:0] i; //max 1024
 reg [4:0] s; //max 10 
-reg [7:0] L_a[L-1:0];
-reg [7:0] L_b[L-1:0];
-wire [L-1:0] U_feedback;
+reg [31:0] L_a[L-1:0];
+reg [31:0] L_b[L-1:0];
+wire [3:0] U_feedback [L-1:0];
 wire sel_g;
-wire signed [7:0] L_out[L-1:0];
+wire signed [31:0] L_out[L-1:0];
 reg [1:0] CONTROL [0:STAGES];
 wire [L-1:0] DONE [0:STAGES];
-wire [7:0] douta [0:STAGES][L-1:0];
-wire [7:0] doutb [0:STAGES][L-1:0];
+wire [31:0] douta [0:STAGES][L-1:0];
+wire [31:0] doutb [0:STAGES][L-1:0];
 integer x;
 integer k;
 integer c;
@@ -155,13 +155,14 @@ endgenerate
 
 generate 
     for (v = 0; v < L; v = v + 1) begin : PE_GEN
-        Polar_PE Polar_PE_inst(
+        Polar_PEs Polar_PEs_inst(
             .sysclk(sysclk),
             .sysres(sysres),
             .L_a(L_a[v]),
             .L_b(L_b[v]),
-            .U_feedback(U_feedback[v]),
+            .U_0(U_feedback[v]),
             .sel_g(sel_g),
+            .s(s),
             .L_out(L_out[v])
         );
     end
@@ -323,7 +324,7 @@ always @(posedge sysclk or negedge sysres) begin
                                     DELAY1 <= 1'b1;
                                     if (DELAY1 == 1'b0) begin
                                         for (x = 0; x < L; x = x +1) begin
-                                            tempU[x] <= (L_out[x] < 0)?1'b1:1'b0;
+                                            tempU[x] <= (L_out[x][7])?1'b1:1'b0;
                                         end
                                         case(splitPath)
                                             0: begin
@@ -618,8 +619,8 @@ always @(posedge sysclk or negedge sysres) begin
             outputCount <= outputCount +1'b1;
         end
         if (DELAY == 1'b1) begin
-            dout <= U_feedback;
             for(x =0;x<L;x=x+1) begin
+                dout[x] <= U_feedback[x][0];
                 if(U_check_output != dout[x])begin
                     biterror[x] <= biterror[x] + 1'b1;
                 end

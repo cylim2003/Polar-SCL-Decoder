@@ -3,13 +3,12 @@
 module tb_TOP();
 reg sysclk;
 reg sysres;
-wire [7:0] LLR;
-// wire [7:0] U;
+wire [31:0] LLR;
 reg ena;
 reg [10:0] ADDR;
 wire COMPLETED;
 wire [7:0] dout;
-wire [7:0] readComplete;
+wire [31:0] readComplete;
 wire Qseq;
 
 initial begin 
@@ -28,7 +27,7 @@ always @(posedge sysclk or negedge sysres) begin
         ADDR <= 1'b0;
     end
     else begin
-        if (ADDR < 11'd1024) begin
+        if (ADDR < 11'd256) begin
             ADDR <= ADDR + 1'b1;
             // ena <= 1'b1;
         end

@@ -27,7 +27,7 @@ module Partial_SumV3#(
     output reg [31:0] tempU,
     output reg isUpdating,
     output reg readComplete,
-    output reg U_feedback,
+    output reg [3:0] U_feedback,
     output reg [5:0] current_RamPage
     );
 
@@ -157,14 +157,24 @@ always@(posedge sysclk or negedge sysres) begin
         if (count < ((1<<s))) begin
             stageAddrA[s] <= ramPage+ramPageCount;
             temp_douta <= douta[s];
-            if (count[4:0] == 5'd28) begin
+            if (count[4:0] == 5'd20) begin
                 ramPageCount <= ramPageCount + 1'b1;
             end
             if(DELAY3 == 1'b1) begin
-                count <= count + 1'b1;
+                count <= count + 3'd4;
             end
             if(DELAY2 == 1'b1) begin
-                U_feedback <= temp_douta[offset+count[4:0]];
+                if(s == 1) begin
+                    U_feedback<= douta[s][offset+1];
+                    U_feedback<= douta[s][offset];
+                end
+                if(s==0) begin
+                    U_feedback <= douta[s][offset];
+                end
+                else begin
+                    U_feedback <= douta[s][offset+count[4:0]+:4];
+                end
+                
             end
         end
         else begin

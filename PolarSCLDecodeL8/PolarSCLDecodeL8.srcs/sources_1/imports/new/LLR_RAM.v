@@ -4,23 +4,26 @@ module LLR_RAM #(
     localparam S_IDLE = 2'd0,
     localparam S_WRITE = 2'd1,
     localparam S_READ = 2'd2,
+    localparam MIN_STAGE = 2,
     parameter STAGE = 1
 )(
     input wire sysclk,
     input wire sysres,
     input wire [1:0] CONTROL, // 0 = IDLE, 01 = WRITE, 10 = READ
-    input wire [7:0] din,
-    output wire [7:0] douta,
-    output wire [7:0] doutb,
+    input wire [31:0] din,
+    output wire [31:0] douta,
+    output wire [31:0] doutb,
     output reg DONE
     );
 
+localparam ACTUAL_STAGE = (STAGE<MIN_STAGE)?MIN_STAGE:STAGE;
+
 reg wea;
 reg web;
-reg [STAGE+1:0] addra;
-reg [STAGE+1:0] addrb;
-reg [STAGE+1:0] nexta;
-reg [STAGE+1:0] nextb;
+reg [ACTUAL_STAGE-2:0] addra;
+reg [ACTUAL_STAGE-2:0] addrb;
+reg [ACTUAL_STAGE-2:0] nexta;
+reg [ACTUAL_STAGE-2:0] nextb;
 reg leftright;
 reg [10:0] COUNT;
 always @(posedge sysclk or negedge sysres) begin
@@ -29,8 +32,8 @@ always @(posedge sysclk or negedge sysres) begin
         web <= 1'b0;
         addra <= 4'b0;
         nexta <= 4'b0;
-        addrb <= 1<<STAGE;
-        nextb <= (1<<STAGE);
+        addrb <= 1<<(ACTUAL_STAGE-2);
+        nextb <= 1<<(ACTUAL_STAGE-2);
         leftright <= 1'b0;
         // COUNT <= (1<<STAGE)-1'b1;
         COUNT <= 1'b0;
@@ -42,9 +45,9 @@ always @(posedge sysclk or negedge sysres) begin
                 wea <= 1'b0;
                 web <= 1'b0;
                 addra <= 4'b0;
-                addrb <= 1<<STAGE;
+                addrb <= 1<<(ACTUAL_STAGE-2);
                 nexta <= 4'b0;
-                nextb <= (1<<STAGE);
+                nextb <= 1<<(ACTUAL_STAGE-2);
                 leftright <= 1'b0;
                 COUNT <= 1'b0;
                 DONE <= 1'b0;
@@ -56,18 +59,15 @@ always @(posedge sysclk or negedge sysres) begin
                     web <= 1'b0;
                     addra <= addra + 1'b1;
                     addrb <= addrb + 1'b1;
-                    COUNT <= COUNT + 1'b1;
+                    COUNT <= COUNT + 3'd4;
                 end
                 else begin
                     DONE <= 1'b1;
                 end
             end
             S_WRITE: begin
-                if (COUNT < 2*(1<<STAGE)) begin
-                //     DONE <= 1'b1;
-                // end
-                // if (DONE == 1'b0) begin
-                    if(COUNT < (1<<STAGE)) begin
+                if (COUNT < 2*(1<<(STAGE))) begin
+                    if(COUNT < (1<<(STAGE))) begin
                         wea <= 1'b1;
                         web <= 1'b0;
                         addra <= nexta;
@@ -80,27 +80,13 @@ always @(posedge sysclk or negedge sysres) begin
                         nextb <= nextb +1'b1;
                         
                     end
-                    COUNT <= COUNT +1'b1;
+                    COUNT <= COUNT +3'd4;
                 end
                 else begin
                     DONE <= 1'b1;
                     wea <= 1'b0;
                     web <= 1'b0;
                 end
-
-                // if (COUNT[10] == 1'b0) begin
-                //     wea <= 1'b1;
-                //     web <= 1'b0;
-                //     addra <= nexta;
-                //     nexta <= nexta +1'b1;
-                // end
-                // else begin
-                //     wea <= 1'b0;
-                //     web <= 1'b1;
-                //     addrb <= nextb;
-                //     nextb <= nextb +1'b1;
-                // end
-                // COUNT <= COUNT -1;
             end
             default: begin
                 wea <= 1'b0;
@@ -115,22 +101,9 @@ always @(posedge sysclk or negedge sysres) begin
     end
 end
         
-
-// RamStage0 RamStage0_inst (
-//   .clka(sysclk),    // input wire clka
-//   .wea(wea),      // input wire [0 : 0] wea
-//   .addra(addra),  // input wire [3 : 0] addra
-//   .dina(din),    // input wire [7 : 0] dina
-//   .douta(douta),  // output wire [7 : 0] douta
-//   .clkb(sysclk),    // input wire clkb
-//   .web(web),      // input wire [0 : 0] web
-//   .addrb(addrb),  // input wire [3 : 0] addrb
-//   .dinb(din),    // input wire [7 : 0] dinb
-//   .doutb(doutb)  // output wire [7 : 0] doutb
-// );
 Block_Ram # (
-    .ADDR_WIDTH(STAGE+1),
-    .DATA_WIDTH(8)
+    .ADDR_WIDTH(ACTUAL_STAGE-1),
+    .DATA_WIDTH(32)
 ) RamStage0_inst(
     .clk(sysclk),
     .wea(wea),                     // 写使能

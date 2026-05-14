@@ -1,7 +1,7 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Tue Apr 21 17:49:42 2026
+// Date        : Thu May 14 15:51:47 2026
 // Host        : CHENYI running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub {C:/Users/CY/Documents/GitHub/Polar SCL Decode
 //               L8/PolarSCLDecodeL8/PolarSCLDecodeL8.srcs/sources_1/ip/blk_mem_gen_0/blk_mem_gen_0_stub.v}
@@ -15,9 +15,9 @@
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
 (* x_core_info = "blk_mem_gen_v8_4_2,Vivado 2018.3" *)
 module blk_mem_gen_0(clka, ena, addra, douta)
-/* synthesis syn_black_box black_box_pad_pin="clka,ena,addra[9:0],douta[7:0]" */;
+/* synthesis syn_black_box black_box_pad_pin="clka,ena,addra[7:0],douta[31:0]" */;
   input clka;
   input ena;
-  input [9:0]addra;
-  output [7:0]douta;
+  input [7:0]addra;
+  output [31:0]douta;
 endmodule
