@@ -19,7 +19,7 @@ initial begin
     sysres <= 1'b1;
 end
 
-always #10 sysclk <= ~ sysclk;
+always #5 sysclk <= ~ sysclk;
 
 always @(posedge sysclk or negedge sysres) begin
     if(sysres == 1'b0) begin

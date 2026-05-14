@@ -11,8 +11,6 @@ module SCL_TopV1#(
     localparam SoftCopy = 3'd4,
     localparam PSupdate = 3'd5,
     localparam Next = 3'd6,
-
-    // localparam  = 2'd2,
     localparam STAGES = 10,
     parameter N= 1024,
     parameter L = 8
