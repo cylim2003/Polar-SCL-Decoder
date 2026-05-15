@@ -284,7 +284,7 @@ always@(posedge sysclk or negedge sysres) begin
             end
         end
         else if (updateDelay == 1'b1 && i[current_s]==1'b1 && updateRAM == 1'b0) begin
-            if (highestUpdateStage >=5) begin
+            if (highestUpdateStage >5) begin
                 DELAY1 <= 1'b1;
                 for(x =1 ;x < 6;x = x+1) begin
                     dina[x] <= PSreg[x];
