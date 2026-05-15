@@ -92,6 +92,10 @@ wire [5:0] updateNextRamPageOffset; //1-16 rampage total
 wire [31:0] douta [STAGES-1:0];
 wire [31:0] doutb [STAGES-1:0];
 
+reg [31:0] PSreg[5:0];
+reg [3:0] highestUpdateStage;
+reg updateRAM;
+
 integer x;
 integer l;
 integer j;
@@ -139,13 +143,16 @@ always@(posedge sysclk or negedge sysres) begin
         updateDelay <= 1'b0;
         DELAY1 <= 1'b0;
         tempU <= 1'b0;
+        for(x=0;x<6;x=x+1)begin
+            PSreg[x] <= 1'b0;
+        end
+        updateRAM <= 1'b0;
+        highestUpdateStage<=1'b0;
         readComplete <= 1'b0;
         current_s <= 1'b0;
         tempramPageCount<= 1'b0;
         readcount <= 1'b0;
     end
-
-    
     else if (readEn == 1'b1) begin
         wea<= 1'b0;
         web<= 1'b0;
@@ -177,13 +184,15 @@ always@(posedge sysclk or negedge sysres) begin
             DELAY1 <= 1'b0;
         end
     end
-
-
     else if (writeEn == 1'b1) begin
         ramPageCount<= 1'b0;
         tempU <= crossTempU;
+        PSreg[0] <= crossTempU;
         count <= 1'b0;
         stageAddrA[0] <= ramPage;
+        for(x = 0;x<6;x=x+1)begin
+            stageAddrA[x] <= ramPage;
+        end
         wea <= 1'b0;
         web <= 1'b0;
         isUpdating <= 1'b1;
@@ -194,48 +203,128 @@ always@(posedge sysclk or negedge sysres) begin
         DELAY1 <= 1'b0;
         DELAY2 <= 1'b0;
         DELAY3 <= 1'b0;
+        for (x = STAGES;x>0;x=x-1)begin
+            if(i[x]== 1'b0)begin
+                highestUpdateStage <= x;
+            end
+        end
     end
     else if (isUpdating == 1'b1 && writeEn == 1'b0) begin
         if (updateDelay == 1'b0) begin
             tempU[i[4:0]] <= U_input;
+            PSreg[0][i[4:0]] <= U_input;
             DELAY1 <= 1'b1;
             DELAY2 <= DELAY1;
-            updateDelay<= DELAY2;
             if (DELAY1 == 1'b1) begin
                 wea<= 1'b1;     
                 dina[0] <= tempU;
             end
-        end
-        else if (updateDelay == 1'b1 && i[current_s] == 1'b1) begin
-            if (count < ((1<<current_s))) begin
-                if(current_s < 5) begin
-                    stageAddrA[current_s+1] <= updateRamPage;
-                    stageAddrA[current_s] <= updateRamPage;
-                    DELAY3 <= 1'b1;
-                    DELAY2<= 1'b0;
-                    DELAY1<= 1'b0;
-                    if(DELAY3 == 1'b1) begin
-                        wea <= (1'b1<<(current_s+1)); // check if 
-                        web <= 1'b0;
-                        for (j=0; j<16; j = j+1'b1) begin
-                            if (j < (1 << current_s)) begin
-                                dina[current_s+1][updateOffset + j] <= douta[current_s][updateOffset+j] ^ douta[current_s][updateOffset + j + (1<<current_s)];
-                                dina[current_s+1][updateOffset + j + (1<<current_s)] <= douta[current_s][updateOffset + j + (1<<current_s)];
+            if(DELAY2 == 1'b1) begin
+                updateDelay <= 1'b1;
+                DELAY1 <= 1'b0;
+                DELAY2 <= 1'b0;
+                for(x=1;x<6;x=x+1)begin
+                    case (x)
+                        1: begin
+                            for(l=0;l<32;l=l+2)begin
+                                PSreg[1][l] = PSreg[0][l]^PSreg[0][l+1];
+                                PSreg[1][l+1] = PSreg[0][l+1];
                             end
                         end
-                        count <= count + 10'd32;
+                        2: begin
+                            for(l=0;l<32;l=l+4)begin
+                                PSreg[2][l] = PSreg[1][l]^PSreg[1][l+2];
+                                PSreg[2][l+1] = PSreg[1][l+1]^PSreg[1][l+3];
+                                PSreg[2][l+2] = PSreg[1][l+2];
+                                PSreg[2][l+3] = PSreg[1][l+3];
+                            end
+                        end
+                        3: begin
+                            for(l=0;l<32;l=l+8)begin
+                                PSreg[3][l]   = PSreg[2][l]  ^PSreg[2][l+4];
+                                PSreg[3][l+1] = PSreg[2][l+1]^PSreg[2][l+5];
+                                PSreg[3][l+2] = PSreg[2][l+2]^PSreg[2][l+6];
+                                PSreg[3][l+3] = PSreg[2][l+3]^PSreg[2][l+7];
+                                PSreg[3][l+4] = PSreg[2][l+4];
+                                PSreg[3][l+5] = PSreg[2][l+5];
+                                PSreg[3][l+6] = PSreg[2][l+6];
+                                PSreg[3][l+7] = PSreg[2][l+7];
+                            end
+                        end
+                        4: begin
+                            for(l=0;l<32;l=l+16)begin
+                                PSreg[4][l]    = PSreg[3][l]  ^PSreg[3][l+8];
+                                PSreg[4][l+1]  = PSreg[3][l+1]^PSreg[3][l+9];
+                                PSreg[4][l+2]  = PSreg[3][l+2]^PSreg[3][l+10];
+                                PSreg[4][l+3]  = PSreg[3][l+3]^PSreg[3][l+11];
+                                PSreg[4][l+4]  = PSreg[3][l+4]^PSreg[3][l+12];
+                                PSreg[4][l+5]  = PSreg[3][l+5]^PSreg[3][l+13];
+                                PSreg[4][l+6]  = PSreg[3][l+6]^PSreg[3][l+14];
+                                PSreg[4][l+7]  = PSreg[3][l+7]^PSreg[3][l+15];
+                                PSreg[4][l+8]  = PSreg[3][l+8];  
+                                PSreg[4][l+9]  = PSreg[3][l+9];  
+                                PSreg[4][l+10] = PSreg[3][l+10];
+                                PSreg[4][l+11] = PSreg[3][l+11];
+                                PSreg[4][l+12] = PSreg[3][l+12];
+                                PSreg[4][l+13] = PSreg[3][l+13];
+                                PSreg[4][l+14] = PSreg[3][l+14];
+                                PSreg[4][l+15] = PSreg[3][l+15];
+                            end
+                        end
+                        5: begin
+                            for(l=0;l<16;l=l+1)begin
+                                PSreg[5][l] = PSreg[4][l] ^PSreg[4][l+16];
+                            end
+                            for(l=16;l<32;l=l+1)begin
+                                PSreg[5][l] = PSreg[4][l];
+                            end
+                        end
+                    endcase
+                end
+            end
+        end
+        else if (updateDelay == 1'b1 && i[current_s]==1'b1 && updateRAM == 1'b0) begin
+            if (highestUpdateStage >=5) begin
+                DELAY1 <= 1'b1;
+                for(x =1 ;x < 6;x = x+1) begin
+                    dina[x] <= PSreg[x];
+                    wea[x] <= 1'b1;
+                end
+                if(i == (N-1'b1)) begin
+                    isUpdating <= 1'b0;
+                end
+                if(DELAY1==1'b1) begin
+                    DELAY1 <= 1'b0;
+                    wea<= 1'b0;
+                    current_s <= 3'd5;
+                    updateRAM <= 1'b1;
+                    stageAddrA[5] <= updateRamPage-1'b1;
+                    stageAddrB[5] <= updateRamPage;
+                    stageAddrA[6] <= updateRamPage-1'b1;
+                    stageAddrB[6] <= updateRamPage;
                     end
                 end
-                else begin
+            else begin
+                for(x=0;x<6;x=x+1)begin
+                    if(x <= highestUpdateStage)begin
+                        dina[x] <=  PSreg[x];
+                        wea[x] <= 1'b1;
+                    end
+                    current_s <= highestUpdateStage;
+                end
+            end
+        end
+        else if (updateRAM == 1'b1 && i[current_s]==1'b1) begin
+            if (count < ((1<<current_s))) begin
                     stageAddrA[current_s] <= updateRamPage +ramPageCountLow; //LowerRam Read
                     stageAddrB[current_s] <= updateRamPage +updateRamPageOffset+ramPageCountLow;
                     stageAddrA[current_s+1] <= updateRamPage +ramPageCountHigh;
                     stageAddrB[current_s+1] <= updateRamPage +updateRamPageOffset+ramPageCountHigh;
                     ramPageCountLow <= ramPageCountLow + 1'b1; 
-                    DELAY3 <= 1'b1;
-                    DELAY2 <= 1'b0;
-                    DELAY1 <= 1'b0;
-                    if(DELAY3 == 1'b1) begin    
+                    DELAY3 <= DELAY2;
+                    DELAY2 <= DELAY1;       
+                    DELAY1 <= 1'b1;
+                    if (DELAY1 == 1'b1) begin    
                         wea<= (1'b1<<(current_s+1));
                         web<= (1'b1<<(current_s+1));
                         dina[current_s +1] <= pathInputdouta ^ doutb[current_s];
@@ -244,7 +333,6 @@ always@(posedge sysclk or negedge sysres) begin
                         count <= count + 10'd32;
                     end
                 end
-            end
             else begin
                 current_s <= current_s + 1'b1;
                 count <= 1'b0;
@@ -264,7 +352,12 @@ always@(posedge sysclk or negedge sysres) begin
         else begin
             if(i[4:0] == 5'd31) begin
                 tempU <= 5'd0;
+                for(x=0;x<6;x=x+1)begin
+                    PSreg[x] <= 5'd0;
+                end
             end
+            updateRAM <= 1'b0;
+            highestUpdateStage <= 1'b0;
             current_s<= 1'b0;
             isUpdating <= 1'b0;
             wea <=1'b0;
@@ -274,7 +367,6 @@ always@(posedge sysclk or negedge sysres) begin
             DELAY3 <= 1'b0;
         end
     end
-
     else if (COMPLETED == 1'b1) begin
         if (readcount < N) begin
             wea <= 1'b0;
